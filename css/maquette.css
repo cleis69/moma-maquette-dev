@@ -11,7 +11,7 @@
 .maquette__short { display: none; }
 body { padding-top: var(--banner-h); }
 html { scroll-padding-top: calc(var(--header-h) + var(--banner-h) + 8px); }
-.top { top: var(--banner-h); }
+@media (min-width: 761px) { .top { top: var(--banner-h); } }
 .hero { height: calc(100vh - var(--banner-h)); height: calc(100svh - var(--banner-h)); }
 @media (max-width: 760px) {
   .maquette__long { display: none; }

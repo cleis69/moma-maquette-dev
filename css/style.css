@@ -1239,3 +1239,62 @@ button, input, select, textarea { font: inherit; color: inherit; }
    attend qu'on descende, et ne cache pas le pied de la dernière arche */
 .wa-float { transition: background-color .2s ease, opacity .3s ease, visibility .3s, translate .4s var(--ease); }
 .js body:has(.top:not(.is-scrolled)) .wa-float { opacity: 0; visibility: hidden; translate: 0 14px; }
+
+/* =========================================================
+   Téléphone : l'en-tête et la barre d'actions flottent
+   Deux pilules détachées des bords, arrondies comme le reste du site. Tout en haut, l'en-tête
+   reste transparent (l'enseigne est juste dessous) ; il devient une pilule dès qu'on descend
+   ou qu'on ouvre le menu. La barre Réserver / WhatsApp / Itinéraire flotte toujours.
+   ========================================================= */
+@media (max-width: 760px) {
+  :root {
+    --float-gap: 10px;
+    --header-h: calc(52px + var(--float-gap) + env(safe-area-inset-top));
+    --actionbar-h: calc(56px + var(--float-gap) + env(safe-area-inset-bottom));
+  }
+
+  .top {
+    top: calc(var(--banner-h, 0px) + var(--float-gap) + env(safe-area-inset-top));
+    left: var(--float-gap); right: var(--float-gap);
+    height: 52px; padding-inline: 18px 6px;
+    border: 1px solid transparent; border-radius: 999px;
+    transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+  }
+  .top.is-scrolled,
+  .top:has(.top__nav.is-open) {
+    background: color-mix(in srgb, var(--olive-deep) 88%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+    border-color: var(--line);
+    box-shadow: 0 10px 30px rgba(20, 18, 8, .32);
+  }
+  .top__wm { height: 26px; }
+  .top__toggle { margin-right: 0; }
+  /* le menu s'ouvre en panneau arrondi sous la pilule */
+  .top__nav {
+    top: calc(100% + 8px); left: 0; right: 0;
+    padding: 4px 20px 18px;
+    border: 1px solid var(--line); border-radius: var(--r-lg);
+    box-shadow: 0 24px 44px rgba(20, 18, 8, .4);
+  }
+  .top__nav a:last-child { border-bottom: 0; }
+
+  .actionbar {
+    left: var(--float-gap); right: var(--float-gap);
+    bottom: calc(var(--float-gap) + env(safe-area-inset-bottom));
+    padding-bottom: 0;
+    overflow: hidden;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: color-mix(in srgb, var(--olive-deep) 88%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow: 0 12px 32px rgba(20, 18, 8, .38);
+  }
+  .actionbar a { min-height: 54px; padding: 0 6px; gap: 7px; letter-spacing: .08em; }
+}
+
+/* Petits téléphones (360 px), en anglais : « Lunch & dinner » élargissait la colonne de la carte,
+   donc toute la page, et la barre du bas sortait de l'écran. La colonne peut maintenant rétrécir,
+   et les onglets se resserrent pour tenir sur une ligne. */
+.carte__body > * { min-width: 0; }
+@media (max-width: 380px) {
+  .tabs__tab { padding-inline: 6px; font-size: .78rem; }
+}

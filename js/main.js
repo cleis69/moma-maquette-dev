@@ -306,8 +306,10 @@
       if (!doorMQ.matches) { lastW = hero.clientWidth; return; }
 
       const css = getComputedStyle(document.documentElement);
-      const headerH = parseFloat(css.getPropertyValue('--header-h')) || 0;
       const bannerH = parseFloat(css.getPropertyValue('--banner-h')) || 0;
+      // l'en-tête flotte sur téléphone : on mesure jusqu'où il descend sous le bandeau
+      const headerEl = $('[data-top]');
+      const headerH = headerEl ? headerEl.getBoundingClientRect().bottom - bannerH : 0;
       const stageH = hero.offsetHeight;
       const W = hero.clientWidth;
       const mobile = W <= 760;
