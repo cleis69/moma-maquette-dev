@@ -1241,16 +1241,48 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .js body:has(.top:not(.is-scrolled)) .wa-float { opacity: 0; visibility: hidden; translate: 0 14px; }
 
 /* =========================================================
-   Téléphone : l'en-tête et la barre d'actions flottent
-   Deux pilules détachées des bords, arrondies comme le reste du site. Tout en haut, l'en-tête
-   reste transparent (l'enseigne est juste dessous) ; il devient une pilule dès qu'on descend
-   ou qu'on ouvre le menu. La barre Réserver / WhatsApp / Itinéraire flotte toujours.
+   Téléphone : l'en-tête et la barre d'actions en verre liquide
+   Deux pilules détachées des bords. Derrière le verre, la page est floutée, assombrie
+   et ravivée : on devine les couleurs qui passent dessous sans gêner la lecture.
+   Un reflet en haut et un liseré qui s'allume aux deux bouts arrondis donnent l'épaisseur.
+   Tout en haut, l'en-tête reste transparent (l'enseigne est juste dessous) ; il devient
+   une pilule de verre dès qu'on descend ou qu'on ouvre le menu.
+   Le verre est porté par ::before (et le liseré par ::after) plutôt que par la pilule
+   elle-même : ainsi le menu, qui est dedans, peut à son tour flouter la page.
    ========================================================= */
 @media (max-width: 760px) {
   :root {
     --float-gap: 10px;
     --header-h: calc(52px + var(--float-gap) + env(safe-area-inset-top));
     --actionbar-h: calc(56px + var(--float-gap) + env(safe-area-inset-bottom));
+
+    --glass-tint: color-mix(in srgb, var(--olive-deep) 56%, transparent);
+    --glass-tint-dense: color-mix(in srgb, var(--olive-deep) 62%, transparent);
+    --glass-blur: blur(22px) saturate(1.9) brightness(.6);
+    --glass-sheen: linear-gradient(180deg, rgba(255, 250, 240, .14), rgba(255, 250, 240, .03) 42%, rgba(255, 250, 240, 0) 60%);
+    --glass-light: inset 0 1px 0 rgba(255, 250, 240, .30), inset 0 -1px 0 rgba(255, 250, 240, .08), inset 0 0 22px rgba(255, 250, 240, .05);
+    --glass-rim: linear-gradient(100deg, rgba(255, 250, 240, .55), rgba(255, 250, 240, .12) 16%, rgba(255, 250, 240, .04) 50%, rgba(255, 250, 240, .12) 84%, rgba(255, 250, 240, .40));
+    --glass-drop: 0 12px 32px rgba(20, 18, 8, .30);
+  }
+
+  /* la vitre et son liseré, communs aux deux pilules */
+  .top::before,
+  .actionbar::before {
+    content: ""; position: absolute; inset: -1px; z-index: -1;
+    border-radius: inherit;
+    background: var(--glass-sheen), var(--glass-tint);
+    -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-light), var(--glass-drop);
+    pointer-events: none;
+  }
+  .top::after,
+  .actionbar::after {
+    content: ""; position: absolute; inset: -1px; z-index: -1;
+    border-radius: inherit; padding: 1px;
+    background: var(--glass-rim);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none;
   }
 
   .top {
@@ -1258,37 +1290,59 @@ button, input, select, textarea { font: inherit; color: inherit; }
     left: var(--float-gap); right: var(--float-gap);
     height: 52px; padding-inline: 18px 6px;
     border: 1px solid transparent; border-radius: 999px;
-    transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
   }
   .top.is-scrolled,
-  .top:has(.top__nav.is-open) {
-    background: color-mix(in srgb, var(--olive-deep) 88%, transparent);
-    -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
-    border-color: var(--line);
-    box-shadow: 0 10px 30px rgba(20, 18, 8, .32);
-  }
+  .top:has(.top__nav.is-open) { background: transparent; box-shadow: none; }
+  .top::before,
+  .top::after { opacity: 0; transition: opacity .35s ease; }
+  .top.is-scrolled::before, .top.is-scrolled::after,
+  .top:has(.top__nav.is-open)::before, .top:has(.top__nav.is-open)::after { opacity: 1; }
   .top__wm { height: 26px; }
   .top__toggle { margin-right: 0; }
-  /* le menu s'ouvre en panneau arrondi sous la pilule */
+
+  /* le menu s'ouvre en panneau de verre sous la pilule, un peu plus teinté : il porte du texte */
   .top__nav {
     top: calc(100% + 8px); left: 0; right: 0;
     padding: 4px 20px 18px;
-    border: 1px solid var(--line); border-radius: var(--r-lg);
-    box-shadow: 0 24px 44px rgba(20, 18, 8, .4);
+    border: 1px solid rgba(255, 250, 240, .16); border-radius: var(--r-lg);
+    background: var(--glass-sheen), var(--glass-tint-dense);
+    -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-light), 0 24px 44px rgba(20, 18, 8, .38);
   }
   .top__nav a:last-child { border-bottom: 0; }
 
   .actionbar {
     left: var(--float-gap); right: var(--float-gap);
     bottom: calc(var(--float-gap) + env(safe-area-inset-bottom));
-    padding-bottom: 0;
-    overflow: hidden;
-    border: 1px solid var(--line); border-radius: 999px;
-    background: color-mix(in srgb, var(--olive-deep) 88%, transparent);
-    -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
-    box-shadow: 0 12px 32px rgba(20, 18, 8, .38);
+    padding: 4px;
+    border: 1px solid transparent; border-radius: 999px;
+    background: transparent;
   }
-  .actionbar a { min-height: 54px; padding: 0 6px; gap: 7px; letter-spacing: .08em; }
+  .actionbar a { min-height: 46px; padding: 0 6px; gap: 7px; letter-spacing: .08em; border-radius: 999px; }
+  .actionbar a + a { border-left: 0; }
+  .actionbar a + a + a { background: linear-gradient(var(--line), var(--line)) 0 50% / 1px 22px no-repeat; }
+  /* Réserver : une goutte orange posée dans le verre */
+  .actionbar a:first-child {
+    background: linear-gradient(180deg, rgba(255, 246, 232, .32), rgba(255, 246, 232, 0) 55%), var(--orange);
+    box-shadow: inset 0 1px 0 rgba(255, 250, 240, .6), inset 0 -2px 6px rgba(150, 65, 29, .22), 0 2px 8px rgba(20, 18, 8, .22);
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .actionbar a { transition: scale .25s var(--ease); }
+  .actionbar a:active { scale: .96; }
+}
+/* sans flou possible, ou si le téléphone demande moins de transparence : verre plein */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media (max-width: 760px) {
+    :root {
+      --glass-tint: color-mix(in srgb, var(--olive-deep) 94%, transparent);
+      --glass-tint-dense: var(--olive-deep);
+    }
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-transparency: reduce) {
+  :root { --glass-tint: var(--olive-deep); --glass-tint-dense: var(--olive-deep); }
+  .top::before, .actionbar::before, .top__nav { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
 /* Petits téléphones (360 px), en anglais : « Lunch & dinner » élargissait la colonne de la carte,
