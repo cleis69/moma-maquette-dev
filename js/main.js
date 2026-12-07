@@ -282,6 +282,9 @@
     const wordmark = $('.sign__wm', hero);
     const reviewsRow = $('.hero__reviews', hero);
     const smooth = t => t * t * (3 - 2 * t);
+    // la porte, c'est pour le téléphone et la petite tablette ; sur ordinateur, l'arcade
+    const doorMQ = window.matchMedia('(max-width: 900px)');
+    let doorOn = false;
     let start = 0;
     let run = 1;
     let raf = 0;
@@ -289,6 +292,7 @@
 
     const updateDoor = () => {
       raf = 0;
+      if (!doorOn) return;
       const raw = Math.min(Math.max((window.scrollY - start) / run, 0), 1);
       const p = smooth(raw);
       hero.style.setProperty('--p', p.toFixed(4));
@@ -298,6 +302,8 @@
     const layoutDoor = () => {
       hero.classList.remove('is-door', 'is-open');
       hero.style.removeProperty('--p');
+      doorOn = false;
+      if (!doorMQ.matches) { lastW = hero.clientWidth; return; }
 
       const css = getComputedStyle(document.documentElement);
       const headerH = parseFloat(css.getPropertyValue('--header-h')) || 0;
@@ -334,6 +340,7 @@
       set('--dr', `${dw / 2}px`);
 
       hero.classList.add('is-door');
+      doorOn = true;
       start = hero.getBoundingClientRect().top + window.scrollY - bannerH;
       run = track * .85;
       lastW = W;
@@ -352,7 +359,7 @@
     window.addEventListener('orientationchange', () => setTimeout(layoutDoor, 300));
     // au clavier : arriver dans le panneau ouvre la porte
     board.addEventListener('focusin', () => {
-      if (!hero.classList.contains('is-open')) window.scrollTo({ top: start + run, behavior: 'instant' });
+      if (doorOn && !hero.classList.contains('is-open')) window.scrollTo({ top: start + run, behavior: 'instant' });
     });
 
     // Un toucher (ou un clic) n'importe où sur la porte fermée : la page descend toute seule
@@ -382,9 +389,41 @@
     };
     ['wheel', 'touchstart', 'keydown'].forEach(type => window.addEventListener(type, stopAuto, { passive: true }));
     stage.addEventListener('click', e => {
-      if (hero.classList.contains('is-open')) return;
+      if (!doorOn || hero.classList.contains('is-open')) return;
       if (e.target.closest('a, input, label, button:not(.door__cue)')) return;
       openDoor(e.detail === 0);
+    });
+  }
+
+  /* ---------- Ordinateur : l'arcade ----------
+     L'arche survolée (ou atteinte au clavier) reste ouverte. Sans souris dessus, elles
+     s'ouvrent l'une après l'autre, tant que l'ouverture est à l'écran. Un clic mène au coin. */
+  const arcade = hero && $('.arcade', hero);
+  if (arcade) {
+    const arches = $$('.arch', arcade);
+    const shown = () => arches.filter(a => a.getClientRects().length);
+    const setOn = arch => arches.forEach(a => a.classList.toggle('is-on', a === arch));
+    arches.forEach(arch => {
+      arch.addEventListener('mouseenter', () => setOn(arch));
+      arch.addEventListener('focusin', () => setOn(arch));
+    });
+    if (!reduceMotion) {
+      setInterval(() => {
+        const list = shown();
+        if (!list.length || document.hidden || arcade.matches(':hover, :focus-within')) return;
+        if (window.scrollY > hero.offsetHeight * .6) return;
+        const now = list.findIndex(a => a.classList.contains('is-on'));
+        setOn(list[(now + 1) % list.length]);
+      }, 5200);
+    }
+    // le coin choisi arrive en tête du carrousel
+    arcade.addEventListener('click', e => {
+      const link = e.target.closest('a[data-coin]');
+      const rail = $('[data-coins]');
+      if (!link || !rail) return;
+      const cards = $$('.coin', rail);
+      const card = cards[Number(link.dataset.coin)];
+      if (card) rail.scrollTo({ left: card.offsetLeft - cards[0].offsetLeft, behavior: 'instant' });
     });
   }
 

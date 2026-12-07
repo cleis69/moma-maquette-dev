@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="images/terrasse-pergola.webp" imagesrcset="images/terrasse-pergola-600.webp 600w, images/terrasse-pergola.webp 1080w" imagesizes="100vw">
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
   <link rel="stylesheet" href="css/maquette.css">
 
   <script>document.documentElement.classList.add('js')</script>
@@ -63,8 +63,15 @@
     <section class="hero" id="accueil" aria-labelledby="hero-title">
       <div class="hero__stage">
         <div class="door">
-        <img class="hero__img" src="images/terrasse-pergola.webp" srcset="images/terrasse-pergola-600.webp 600w, images/terrasse-pergola.webp 1080w" sizes="100vw" width="1080" height="1440" alt="La terrasse de MO'MA en fin de journée : banquettes orange, suspensions en rotin sous la canisse et grands cactus." fetchpriority="high">
+        <picture><source media="(min-width: 901px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img class="hero__img" src="images/terrasse-pergola.webp" srcset="images/terrasse-pergola-600.webp 600w, images/terrasse-pergola.webp 1080w" sizes="100vw" width="1080" height="1440" alt="La terrasse de MO'MA en fin de journée : banquettes orange, suspensions en rotin sous la canisse et grands cactus." fetchpriority="high"></picture>
         </div>
+        <ul class="arcade" aria-label="Les coins de MO'MA">
+          <li class="arch is-on" style="--i: 0"><a href="#coins" data-coin="0"><img src="images/terrasse-cactus-600.webp" srcset="images/terrasse-cactus-600.webp 600w, images/terrasse-cactus.webp 1080w" sizes="26vw" width="600" height="800" loading="lazy" alt=""><span class="arch__name">Le toit aux cactus</span></a></li>
+          <li class="arch" style="--i: 1"><a href="#coins" data-coin="1"><img src="images/bar-600.webp" srcset="images/bar-600.webp 600w, images/bar.webp 1080w" sizes="26vw" width="600" height="800" loading="lazy" alt=""><span class="arch__name">Le bar sous la treille</span></a></li>
+          <li class="arch" style="--i: 2"><a href="#coins" data-coin="2"><img src="images/coin-cheminee-600.webp" srcset="images/coin-cheminee-600.webp 600w, images/coin-cheminee.webp 1080w" sizes="26vw" width="600" height="800" loading="lazy" alt=""><span class="arch__name">Le coin cheminée</span></a></li>
+          <li class="arch" style="--i: 3"><a href="#coins" data-coin="3"><img src="images/jardin-terrasse-600.webp" srcset="images/jardin-terrasse-600.webp 600w, images/jardin-terrasse.webp 1080w" sizes="26vw" width="600" height="800" loading="lazy" alt=""><span class="arch__name">Le jardin</span></a></li>
+          <li class="arch" style="--i: 4"><a href="#coins" data-coin="4"><img src="images/alcove-fleurs-600.webp" srcset="images/alcove-fleurs-600.webp 600w, images/alcove-fleurs.webp 1080w" sizes="26vw" width="600" height="800" loading="lazy" alt=""><span class="arch__name">L'alcôve</span></a></li>
+        </ul>
 
       <div class="hero__board">
         <h1 class="sign" id="hero-title">
@@ -160,7 +167,7 @@
     </section>
 
     <!-- Les coins : plusieurs petites terrasses, chacune avec son ambiance -->
-    <section class="section coins" aria-labelledby="coins-title">
+    <section class="section coins" id="coins" aria-labelledby="coins-title">
       <div class="wrap coins__head">
         <h2 class="h2" id="coins-title">Choisissez votre coin</h2>
         <p>MO'MA, ce sont plusieurs petites terrasses, chacune avec son ambiance. Dites-nous laquelle vous tente quand vous réservez.</p>
@@ -525,6 +532,6 @@
     <a href="https://www.google.com/maps/dir/?api=1&amp;destination=31.6315544,-7.9950204" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Itinéraire</a>
   </nav>
 
-  <script src="js/main.js?v=6" defer></script>
+  <script src="js/main.js?v=7" defer></script>
 </body>
 </html>

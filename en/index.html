@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="../images/terrasse-pergola.webp" imagesrcset="../images/terrasse-pergola-600.webp 600w, ../images/terrasse-pergola.webp 1080w" imagesizes="100vw">
-  <link rel="stylesheet" href="../css/style.css?v=7">
+  <link rel="stylesheet" href="../css/style.css?v=8">
   <link rel="stylesheet" href="../css/maquette.css">
 
   <script>document.documentElement.classList.add('js')</script>
@@ -64,8 +64,15 @@
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero__stage">
         <div class="door">
-        <img class="hero__img" src="../images/terrasse-pergola.webp" srcset="../images/terrasse-pergola-600.webp 600w, ../images/terrasse-pergola.webp 1080w" sizes="100vw" width="1080" height="1440" alt="MO'MA's terrace in the late afternoon: orange benches, rattan pendant lights under the reed roof and tall cacti." fetchpriority="high">
+        <picture><source media="(min-width: 901px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img class="hero__img" src="../images/terrasse-pergola.webp" srcset="../images/terrasse-pergola-600.webp 600w, ../images/terrasse-pergola.webp 1080w" sizes="100vw" width="1080" height="1440" alt="MO'MA's terrace in the late afternoon: orange benches, rattan pendant lights under the reed roof and tall cacti." fetchpriority="high"></picture>
         </div>
+        <ul class="arcade" aria-label="MO'MA's corners">
+          <li class="arch is-on" style="--i: 0"><a href="#corners" data-coin="0"><img src="../images/terrasse-cactus-600.webp" srcset="../images/terrasse-cactus-600.webp 600w, ../images/terrasse-cactus.webp 1080w" sizes="26vw" width="600" height="800" loading="lazy" alt=""><span class="arch__name">The cactus roof</span></a></li>
+          <li class="arch" style="--i: 1"><a href="#corners" data-coin="1"><img src="../images/bar-600.webp" srcset="../images/bar-600.webp 600w, ../images/bar.webp 1080w" sizes="26vw" width="600" height="800" loading="lazy" alt=""><span class="arch__name">The bar under the vine</span></a></li>
+          <li class="arch" style="--i: 2"><a href="#corners" data-coin="2"><img src="../images/coin-cheminee-600.webp" srcset="../images/coin-cheminee-600.webp 600w, ../images/coin-cheminee.webp 1080w" sizes="26vw" width="600" height="800" loading="lazy" alt=""><span class="arch__name">The fireplace corner</span></a></li>
+          <li class="arch" style="--i: 3"><a href="#corners" data-coin="3"><img src="../images/jardin-terrasse-600.webp" srcset="../images/jardin-terrasse-600.webp 600w, ../images/jardin-terrasse.webp 1080w" sizes="26vw" width="600" height="800" loading="lazy" alt=""><span class="arch__name">The garden</span></a></li>
+          <li class="arch" style="--i: 4"><a href="#corners" data-coin="4"><img src="../images/alcove-fleurs-600.webp" srcset="../images/alcove-fleurs-600.webp 600w, ../images/alcove-fleurs.webp 1080w" sizes="26vw" width="600" height="800" loading="lazy" alt=""><span class="arch__name">The alcove</span></a></li>
+        </ul>
 
       <div class="hero__board">
         <h1 class="sign" id="hero-title">
@@ -161,7 +168,7 @@
     </section>
 
     <!-- The spots: several small terraces, each with its own atmosphere -->
-    <section class="section coins" aria-labelledby="coins-title">
+    <section class="section coins" id="corners" aria-labelledby="coins-title">
       <div class="wrap coins__head">
         <h2 class="h2" id="coins-title">Pick your spot</h2>
         <p>MO'MA is a series of small terraces, each with its own atmosphere. Tell us which one you'd like when you book.</p>
@@ -526,6 +533,6 @@
     <a href="https://www.google.com/maps/dir/?api=1&amp;destination=31.6315544,-7.9950204" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Directions</a>
   </nav>
 
-  <script src="../js/main.js?v=6" defer></script>
+  <script src="../js/main.js?v=7" defer></script>
 </body>
 </html>
