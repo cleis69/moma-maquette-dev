@@ -19,8 +19,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="../images/terrasse-pergola.webp" imagesrcset="../images/terrasse-pergola-600.webp 600w, ../images/terrasse-pergola.webp 1080w" imagesizes="100vw">
-  <link rel="stylesheet" href="../css/style.css?v=8">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="../images/terrasse-pergola-600.avif 600w, ../images/terrasse-pergola-800.avif 800w, ../images/terrasse-pergola.avif 1080w" imagesizes="100vw" media="(max-width: 900px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="../images/terrasse-cactus-600.avif 600w, ../images/terrasse-cactus-800.avif 800w, ../images/terrasse-cactus.avif 1080w" imagesizes="27vw" media="(min-width: 901px)" fetchpriority="high">
+  <link rel="stylesheet" href="../css/style.css?v=9">
   <link rel="stylesheet" href="../css/maquette.css">
 
   <script>document.documentElement.classList.add('js')</script>
@@ -64,14 +65,14 @@
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero__stage">
         <div class="door">
-        <picture><source media="(min-width: 901px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img class="hero__img" src="../images/terrasse-pergola.webp" srcset="../images/terrasse-pergola-600.webp 600w, ../images/terrasse-pergola.webp 1080w" sizes="100vw" width="1080" height="1440" alt="MO'MA's terrace in the late afternoon: orange benches, rattan pendant lights under the reed roof and tall cacti." fetchpriority="high"></picture>
+        <picture><source media="(min-width: 901px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><source type="image/avif" srcset="../images/terrasse-pergola-600.avif 600w, ../images/terrasse-pergola-800.avif 800w, ../images/terrasse-pergola.avif 1080w" sizes="100vw"><img class="hero__img" src="../images/terrasse-pergola.webp" srcset="../images/terrasse-pergola-600.webp 600w, ../images/terrasse-pergola-800.webp 800w, ../images/terrasse-pergola.webp 1080w" sizes="100vw" width="1080" height="1440" alt="MO'MA's terrace in the late afternoon: orange benches, rattan pendant lights under the reed roof and tall cacti." fetchpriority="high"></picture>
         </div>
         <ul class="arcade" aria-label="MO'MA's corners">
-          <li class="arch is-on" style="--i: 0"><a href="#corners" data-coin="0"><img src="../images/terrasse-cactus-600.webp" srcset="../images/terrasse-cactus-600.webp 600w, ../images/terrasse-cactus.webp 1080w" sizes="26vw" width="600" height="800" loading="lazy" alt=""><span class="arch__name">The cactus roof</span></a></li>
-          <li class="arch" style="--i: 1"><a href="#corners" data-coin="1"><img src="../images/bar-600.webp" srcset="../images/bar-600.webp 600w, ../images/bar.webp 1080w" sizes="26vw" width="600" height="800" loading="lazy" alt=""><span class="arch__name">The bar under the vine</span></a></li>
-          <li class="arch" style="--i: 2"><a href="#corners" data-coin="2"><img src="../images/coin-cheminee-600.webp" srcset="../images/coin-cheminee-600.webp 600w, ../images/coin-cheminee.webp 1080w" sizes="26vw" width="600" height="800" loading="lazy" alt=""><span class="arch__name">The fireplace corner</span></a></li>
-          <li class="arch" style="--i: 3"><a href="#corners" data-coin="3"><img src="../images/jardin-terrasse-600.webp" srcset="../images/jardin-terrasse-600.webp 600w, ../images/jardin-terrasse.webp 1080w" sizes="26vw" width="600" height="800" loading="lazy" alt=""><span class="arch__name">The garden</span></a></li>
-          <li class="arch" style="--i: 4"><a href="#corners" data-coin="4"><img src="../images/alcove-fleurs-600.webp" srcset="../images/alcove-fleurs-600.webp 600w, ../images/alcove-fleurs.webp 1080w" sizes="26vw" width="600" height="800" loading="lazy" alt=""><span class="arch__name">The alcove</span></a></li>
+          <li class="arch is-on" style="--i: 0"><a href="#corners" data-coin="0"><picture><source media="(max-width: 900px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><source type="image/avif" srcset="../images/terrasse-cactus-600.avif 600w, ../images/terrasse-cactus-800.avif 800w, ../images/terrasse-cactus.avif 1080w" sizes="27vw"><img fetchpriority="high" src="../images/terrasse-cactus-600.webp" srcset="../images/terrasse-cactus-600.webp 600w, ../images/terrasse-cactus-800.webp 800w, ../images/terrasse-cactus.webp 1080w" sizes="27vw" width="600" height="800" alt=""></picture><span class="arch__name">The cactus roof</span></a></li>
+          <li class="arch" style="--i: 1"><a href="#corners" data-coin="1"><picture><source media="(max-width: 900px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><source type="image/avif" srcset="../images/bar-600.avif 600w, ../images/bar-800.avif 800w, ../images/bar.avif 1080w" sizes="27vw"><img src="../images/bar-600.webp" srcset="../images/bar-600.webp 600w, ../images/bar-800.webp 800w, ../images/bar.webp 1080w" sizes="27vw" width="600" height="800" alt=""></picture><span class="arch__name">The bar under the vine</span></a></li>
+          <li class="arch" style="--i: 2"><a href="#corners" data-coin="2"><picture><source media="(max-width: 900px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><source type="image/avif" srcset="../images/coin-cheminee-600.avif 600w, ../images/coin-cheminee-800.avif 800w, ../images/coin-cheminee.avif 1080w" sizes="27vw"><img src="../images/coin-cheminee-600.webp" srcset="../images/coin-cheminee-600.webp 600w, ../images/coin-cheminee-800.webp 800w, ../images/coin-cheminee.webp 1080w" sizes="27vw" width="600" height="800" alt=""></picture><span class="arch__name">The fireplace corner</span></a></li>
+          <li class="arch" style="--i: 3"><a href="#corners" data-coin="3"><picture><source media="(max-width: 900px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><source type="image/avif" srcset="../images/jardin-terrasse-600.avif 600w, ../images/jardin-terrasse-800.avif 800w, ../images/jardin-terrasse.avif 1080w" sizes="27vw"><img src="../images/jardin-terrasse-600.webp" srcset="../images/jardin-terrasse-600.webp 600w, ../images/jardin-terrasse-800.webp 800w, ../images/jardin-terrasse.webp 1080w" sizes="27vw" width="600" height="800" alt=""></picture><span class="arch__name">The garden</span></a></li>
+          <li class="arch" style="--i: 4"><a href="#corners" data-coin="4"><picture><source media="(max-width: 900px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><source type="image/avif" srcset="../images/alcove-fleurs-600.avif 600w, ../images/alcove-fleurs-800.avif 800w, ../images/alcove-fleurs.avif 1080w" sizes="27vw"><img src="../images/alcove-fleurs-600.webp" srcset="../images/alcove-fleurs-600.webp 600w, ../images/alcove-fleurs-800.webp 800w, ../images/alcove-fleurs.webp 1080w" sizes="27vw" width="600" height="800" alt=""></picture><span class="arch__name">The alcove</span></a></li>
         </ul>
 
       <div class="hero__board">
@@ -130,7 +131,7 @@
       <div class="wrap intro__grid">
         <figure class="intro__photo">
           <div class="intro__arch">
-            <img src="../images/bougainvilliers-toits-600.webp" srcset="../images/bougainvilliers-toits-600.webp 600w, ../images/bougainvilliers-toits.webp 1080w" sizes="(max-width: 900px) 86vw, 40vw" width="1080" height="1440" loading="lazy" alt="Bougainvillea on the terrace, with the medina rooftops behind.">
+            <picture><source type="image/avif" srcset="../images/bougainvilliers-toits-600.avif 600w, ../images/bougainvilliers-toits-800.avif 800w, ../images/bougainvilliers-toits.avif 1080w" sizes="(max-width: 900px) 86vw, 40vw"><img src="../images/bougainvilliers-toits-600.webp" srcset="../images/bougainvilliers-toits-600.webp 600w, ../images/bougainvilliers-toits-800.webp 800w, ../images/bougainvilliers-toits.webp 1080w" sizes="(max-width: 900px) 86vw, 40vw" width="1080" height="1440" loading="lazy" decoding="async" alt="Bougainvillea on the terrace, with the medina rooftops behind."></picture>
           </div>
           <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
             <circle class="stamp__disc" cx="60" cy="60" r="58"/>
@@ -175,7 +176,7 @@
       </div>
       <ul class="coins__track" data-coins tabindex="0" aria-label="The spots at MO'MA">
         <li class="coin">
-          <img src="../images/terrasse-cactus-600.webp" srcset="../images/terrasse-cactus-600.webp 600w, ../images/terrasse-cactus.webp 1080w" sizes="(max-width: 760px) 78vw, 340px" width="600" height="800" loading="lazy" alt="The roof terrace with tall cacti and wooden tables.">
+          <picture><source type="image/avif" srcset="../images/terrasse-cactus-600.avif 600w, ../images/terrasse-cactus-800.avif 800w, ../images/terrasse-cactus.avif 1080w" sizes="(max-width: 760px) 78vw, 340px"><img src="../images/terrasse-cactus-600.webp" srcset="../images/terrasse-cactus-600.webp 600w, ../images/terrasse-cactus-800.webp 800w, ../images/terrasse-cactus.webp 1080w" sizes="(max-width: 760px) 78vw, 340px" width="600" height="800" loading="lazy" decoding="async" alt="The roof terrace with tall cacti and wooden tables."></picture>
           <div class="coin__body">
             <h3 class="coin__name">The cactus roof</h3>
             <p class="coin__desc">Wooden tables in the sun, between tall cacti and rattan lamps.</p>
@@ -183,7 +184,7 @@
           </div>
         </li>
         <li class="coin">
-          <img src="../images/bar-600.webp" srcset="../images/bar-600.webp 600w, ../images/bar.webp 1080w" sizes="(max-width: 760px) 78vw, 340px" width="600" height="800" loading="lazy" alt="The bar under the vine, with its stools.">
+          <picture><source type="image/avif" srcset="../images/bar-600.avif 600w, ../images/bar-800.avif 800w, ../images/bar.avif 1080w" sizes="(max-width: 760px) 78vw, 340px"><img src="../images/bar-600.webp" srcset="../images/bar-600.webp 600w, ../images/bar-800.webp 800w, ../images/bar.webp 1080w" sizes="(max-width: 760px) 78vw, 340px" width="600" height="800" loading="lazy" decoding="async" alt="The bar under the vine, with its stools."></picture>
           <div class="coin__body">
             <h3 class="coin__name">The bar under the vine</h3>
             <p class="coin__desc">Stools at the pink counter, in the shade of the leaves.</p>
@@ -191,7 +192,7 @@
           </div>
         </li>
         <li class="coin">
-          <img src="../images/coin-cheminee-600.webp" srcset="../images/coin-cheminee-600.webp 600w, ../images/coin-cheminee.webp 1080w" sizes="(max-width: 760px) 78vw, 340px" width="600" height="793" loading="lazy" alt="A lounge corner around a fireplace.">
+          <picture><source type="image/avif" srcset="../images/coin-cheminee-600.avif 600w, ../images/coin-cheminee-800.avif 800w, ../images/coin-cheminee.avif 1080w" sizes="(max-width: 760px) 78vw, 340px"><img src="../images/coin-cheminee-600.webp" srcset="../images/coin-cheminee-600.webp 600w, ../images/coin-cheminee-800.webp 800w, ../images/coin-cheminee.webp 1080w" sizes="(max-width: 760px) 78vw, 340px" width="600" height="793" loading="lazy" decoding="async" alt="A lounge corner around a fireplace."></picture>
           <div class="coin__body">
             <h3 class="coin__name">The fireplace corner</h3>
             <p class="coin__desc">Orange chairs around the fire, for cooler evenings.</p>
@@ -199,7 +200,7 @@
           </div>
         </li>
         <li class="coin">
-          <img src="../images/jardin-terrasse-600.webp" srcset="../images/jardin-terrasse-600.webp 600w, ../images/jardin-terrasse.webp 1080w" sizes="(max-width: 760px) 78vw, 340px" width="600" height="800" loading="lazy" alt="Garden tables under the flowers.">
+          <picture><source type="image/avif" srcset="../images/jardin-terrasse-600.avif 600w, ../images/jardin-terrasse-800.avif 800w, ../images/jardin-terrasse.avif 1080w" sizes="(max-width: 760px) 78vw, 340px"><img src="../images/jardin-terrasse-600.webp" srcset="../images/jardin-terrasse-600.webp 600w, ../images/jardin-terrasse-800.webp 800w, ../images/jardin-terrasse.webp 1080w" sizes="(max-width: 760px) 78vw, 340px" width="600" height="800" loading="lazy" decoding="async" alt="Garden tables under the flowers."></picture>
           <div class="coin__body">
             <h3 class="coin__name">The garden</h3>
             <p class="coin__desc">Tables under the bougainvillea, in the shade of the flowers.</p>
@@ -207,7 +208,7 @@
           </div>
         </li>
         <li class="coin">
-          <img src="../images/alcove-fleurs-600.webp" srcset="../images/alcove-fleurs-600.webp 600w, ../images/alcove-fleurs.webp 1080w" sizes="(max-width: 760px) 78vw, 340px" width="600" height="800" loading="lazy" alt="An alcove with a bench, framed by flowers.">
+          <picture><source type="image/avif" srcset="../images/alcove-fleurs-600.avif 600w, ../images/alcove-fleurs-800.avif 800w, ../images/alcove-fleurs.avif 1080w" sizes="(max-width: 760px) 78vw, 340px"><img src="../images/alcove-fleurs-600.webp" srcset="../images/alcove-fleurs-600.webp 600w, ../images/alcove-fleurs-800.webp 800w, ../images/alcove-fleurs.webp 1080w" sizes="(max-width: 760px) 78vw, 340px" width="600" height="800" loading="lazy" decoding="async" alt="An alcove with a bench, framed by flowers."></picture>
           <div class="coin__body">
             <h3 class="coin__name">The alcove</h3>
             <p class="coin__desc">A sheltered orange bench, framed by white flowers.</p>
@@ -292,19 +293,19 @@
 
           <div class="plates">
             <figure>
-              <img src="../images/tajine-kefta-600.webp" width="600" height="795" loading="lazy" alt="Kefta tagine with egg in a clay dish.">
+              <picture><source type="image/avif" srcset="../images/tajine-kefta-600.avif"><img src="../images/tajine-kefta-600.webp" width="600" height="795" loading="lazy" decoding="async" alt="Kefta tagine with egg in a clay dish."></picture>
               <figcaption>Kefta tagine</figcaption>
             </figure>
             <figure>
-              <img src="../images/tajine-pruneaux-600.webp" width="600" height="795" loading="lazy" alt="Tagine with prunes and almonds.">
+              <picture><source type="image/avif" srcset="../images/tajine-pruneaux-600.avif"><img src="../images/tajine-pruneaux-600.webp" width="600" height="795" loading="lazy" decoding="async" alt="Tagine with prunes and almonds."></picture>
               <figcaption>Prune tagine</figcaption>
             </figure>
             <figure>
-              <img src="../images/briouates-cocktail-600.webp" width="600" height="795" loading="lazy" alt="Golden briouates next to a cocktail.">
+              <picture><source type="image/avif" srcset="../images/briouates-cocktail-600.avif"><img src="../images/briouates-cocktail-600.webp" width="600" height="795" loading="lazy" decoding="async" alt="Golden briouates next to a cocktail."></picture>
               <figcaption>Briouates</figcaption>
             </figure>
             <figure>
-              <img src="../images/dessert-600.webp" width="600" height="795" loading="lazy" alt="Orange dessert.">
+              <picture><source type="image/avif" srcset="../images/dessert-600.avif"><img src="../images/dessert-600.webp" width="600" height="795" loading="lazy" decoding="async" alt="Orange dessert."></picture>
               <figcaption>Orange dessert</figcaption>
             </figure>
           </div>
@@ -316,7 +317,7 @@
     <section class="section soirees" id="evenings" aria-labelledby="evenings-title">
       <div class="wrap soirees__grid">
         <figure class="soirees__photo">
-          <img src="../images/soiree-600.webp" srcset="../images/soiree-600.webp 600w, ../images/soiree.webp 1080w" sizes="(max-width: 900px) 100vw, 40vw" width="1080" height="1350" loading="lazy" alt="MO'MA's entrance at night: the sign above the door, lit rattan lanterns and a guest in a sequinned dress.">
+          <picture><source type="image/avif" srcset="../images/soiree-600.avif 600w, ../images/soiree-800.avif 800w, ../images/soiree.avif 1080w" sizes="(max-width: 900px) 100vw, 40vw"><img src="../images/soiree-600.webp" srcset="../images/soiree-600.webp 600w, ../images/soiree-800.webp 800w, ../images/soiree.webp 1080w" sizes="(max-width: 900px) 100vw, 40vw" width="1080" height="1350" loading="lazy" decoding="async" alt="MO'MA's entrance at night: the sign above the door, lit rattan lanterns and a guest in a sequinned dress."></picture>
         </figure>
         <div class="soirees__text">
           <h2 class="h2" id="evenings-title">Friday nights are oriental nights at MO'MA.</h2>
